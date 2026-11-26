@@ -1,0 +1,67 @@
+-- Modelo: importar data/processed/requests_clean.csv como tabla Solicitudes.
+-- is_closed representa el status actual de la fuente (status = "Closed").
+-- has_closed_date indica únicamente si la fuente informa closed_date.
+
+Solicitudes recibidas =
+DISTINCTCOUNT(Solicitudes[unique_key])
+
+Solicitudes cerradas por status actual =
+CALCULATE(
+    [Solicitudes recibidas],
+    Solicitudes[is_closed] = TRUE()
+)
+
+Solicitudes con fecha de cierre informada =
+CALCULATE(
+    [Solicitudes recibidas],
+    Solicitudes[has_closed_date] = TRUE()
+)
+
+Tasa de cierre por status actual =
+DIVIDE(
+    [Solicitudes cerradas por status actual],
+    [Solicitudes recibidas]
+)
+
+Solicitudes no cerradas por status actual =
+CALCULATE(
+    [Solicitudes recibidas],
+    Solicitudes[is_closed] = FALSE()
+)
+
+Solicitudes con discrepancia status/fecha =
+CALCULATE(
+    [Solicitudes recibidas],
+    Solicitudes[status_date_mismatch] = TRUE()
+)
+
+Tiempo medio de resolución válido (h) =
+AVERAGEX(
+    FILTER(
+        Solicitudes,
+        Solicitudes[is_closed] = TRUE()
+            && NOT ISBLANK(Solicitudes[resolution_hours])
+            && Solicitudes[resolution_hours] >= 0
+    ),
+    Solicitudes[resolution_hours]
+)
+
+Tiempo mediano de resolución válido (h) =
+MEDIANX(
+    FILTER(
+        Solicitudes,
+        Solicitudes[is_closed] = TRUE()
+            && NOT ISBLANK(Solicitudes[resolution_hours])
+            && Solicitudes[resolution_hours] >= 0
+    ),
+    Solicitudes[resolution_hours]
+)
+
+Antigüedad media de solicitudes no cerradas (h) =
+AVERAGEX(
+    FILTER(
+        Solicitudes,
+        Solicitudes[is_closed] = FALSE()
+    ),
+    Solicitudes[age_hours]
+)
