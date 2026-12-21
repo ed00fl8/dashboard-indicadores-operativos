@@ -1,4 +1,4 @@
-# Proyecto 1. Dashboard de indicadores operativos
+Dashboard de indicadores operativos
 
 ## Objetivo
 
