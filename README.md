@@ -45,9 +45,3 @@ python 01_dashboard_operativo/src/dashboard.py --reprocess-latest
 Importa `requests_clean.csv` desde **Obtener datos → Texto/CSV**. Se recomienda crear tarjetas para total de solicitudes, solicitudes con estado Closed, solicitudes con fecha de cierre y discrepancias. Añade gráficos por fecha, distrito, categoría y estado.
 
 Las medidas DAX de ejemplo están en `powerbi/Medidas_DAX.dax`.
-
-## Qué puedes explicar
-
-“Descargué solicitudes públicas, las organicé con Python y Pandas y utilicé Power BI para mostrar indicadores y gráficos. También revisé algunos datos faltantes y fechas que no coincidían”.
-
-Este proyecto usa solicitudes municipales de Nueva York; no son registros de una empresa mexicana.
